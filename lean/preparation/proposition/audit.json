@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The r=0 term is present for all k. At k=0 it is the constant 1.",
+      "clause": "hermite_normalization",
+      "conclusion": "The rational polynomial has the physicists' normalization with the exact coefficient formula.",
+      "definitions": "Each term is the monomial at k−2r with coefficient (−1)^r k! 2^(k−2r) divided by r! (k−2r)!.",
+      "dependencies": "Mathlib natural factorials, rational arithmetic and Polynomial.monomial.",
+      "hypotheses": "The range ensures 2r ≤ k. The factorial denominators are positive.",
+      "nonvacuity": "For k=8 the expansion gives −13440 and 13440 at exponents 2 and 4, as in the source.",
+      "quantifiers": "For every natural order k and all r from zero through floor(k/2).",
+      "scope_and_credit": "OEIS revision 28 EXAMPLE H_8 and H_6 identify the convention. The Ma–Zhang note states the same expansion in equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included. Exponents above the order fail the predicate. Zero coefficients in the row remain comparison inputs.",
+      "clause": "full_row_absolute_maximum",
+      "conclusion": "The predicate holds exactly for exponents attaining the full-row absolute maximum.",
+      "definitions": "Both compared quantities are the absolute values of rational coefficients.",
+      "dependencies": "Mathlib Polynomial.coeff and rational absolute value.",
+      "hypotheses": "The candidate exponent j is at most k.",
+      "nonvacuity": "The leading coefficient 2^k ensures a positive maximum, so parity zeros cannot be maximizing exponents.",
+      "quantifiers": "For each candidate exponent j, compare every natural exponent i at most k.",
+      "scope_and_credit": "OEIS revision 28 NAME and the opposite signs in EXAMPLE H_8 establish that this is an absolute maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton row at k=0 and the unique maximum of H_6 fail the condition.",
+      "clause": "exactly_two",
+      "conclusion": "There are exactly two distinct maximizing exponents.",
+      "definitions": "The two exponents are ordered by u < v. The equivalence identifies the entire set of maximizers.",
+      "dependencies": "SheppardA381737.isAbsMax and the natural-number order.",
+      "hypotheses": "Both witnesses must satisfy the full-row maximum predicate by specializing the equivalence.",
+      "nonvacuity": "H_8 gives witnesses u=2 and v=4.",
+      "quantifiers": "There exist natural exponents u and v, and the equivalence holds for every natural exponent j.",
+      "scope_and_credit": "OEIS revision 28 NAME says the maximal absolute coefficient appears twice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two positive indices give 8 and 13. The negative contribution at even indices is evaluated in the integers.",
+      "clause": "closed_form",
+      "conclusion": "The expression exactly represents Conjecture 1, including the alternating term.",
+      "definitions": "All additions and multiplications in the closed form are evaluated in the integers. The exponent n+1 is natural.",
+      "dependencies": "Integer casts and natural powers of the integer −1.",
+      "hypotheses": "The enumeration begins at one as specified by the first OEIS offset component.",
+      "nonvacuity": "The first formula value is the order of the explicit H_8 tie.",
+      "quantifiers": "The formula in the target proposition is used for every natural n ≥ 1.",
+      "scope_and_credit": "Mike Sheppard added this closed form in revision 2 on March 5, 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first value is 8. The adjacent differences on odd and even positive n are 2n+3 and 6n+9 respectively.",
+      "clause": "positive_increasing_enumeration",
+      "conclusion": "The formula gives positive orders in increasing order.",
+      "definitions": "The values are integers. The order comparison is strict.",
+      "dependencies": "SheppardA381737.a and integer order.",
+      "hypotheses": "1 ≤ n, and n < m in the second conjunct.",
+      "nonvacuity": "Both positive-index parity classes occur.",
+      "quantifiers": "For every positive natural index and every ordered pair of positive natural indices.",
+      "scope_and_credit": "The increasing-order interpretation follows from enumerating the sequence defined in NAME with offset one. Positivity also follows from the explicit formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 fails both sides. k=8 corresponds to n=1. k=6 fails both sides.",
+      "clause": "exhaustion_and_unique_index",
+      "conclusion": "The correspondence covers all qualifying orders and identifies each order's unique sequence index.",
+      "definitions": "The natural order is cast to the integers for equality with the formula.",
+      "dependencies": "SheppardA381737.hasExactlyTwo, SheppardA381737.a and Lean's ExistsUnique.",
+      "hypotheses": "No upper cutoff on k or n. The condition n ≥ 1 applies to the unique witness.",
+      "nonvacuity": "The complete target includes both the forward and reverse implications for all orders.",
+      "quantifiers": "For all natural orders k, there is exactly one positive natural witness n precisely when the tie predicate holds.",
+      "scope_and_credit": "This is the complete OEIS A381737 Conjecture 1 enumeration. Ma–Zhang Theorem 3 and equation (11) prove it in writing. The fixed TrureTuring result proves the same quantified proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af0faa9ddaafa39a490290c89b1f76e8bc1c5f64701a205f1af11164feb985d5",
+  "repository": "lean4human/L4H-20261208-215058-54E4-SheppardA381737HermiteAbsoluteTieOrders",
+  "reviewer_operation": "site-review-ECrAZBI_WmwgPGl8F-ETnHQJbpRkMpKi9y1CBHgoUMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "NAME fixes the qualifying orders through absolute maximality at exactly two coefficient positions. EXAMPLE fixes the physicists' normalization and illustrates that a tie can have opposite signs. OFFSET begins the enumeration at one. FORMULA Conjecture 1 specifies every term, and the target supplies the equivalent positive, strictly increasing and exhaustive enumeration with a unique positive index for each qualifying order. Formula Conjectures 2 and 3 are separate recurrence and generating-function assertions.",
+  "source_digest": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842",
+  "target_id": "proposition"
+}

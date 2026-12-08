@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "use the physicists’ Hermite polynomial\n$$H_k(x)=k!\\sum_{r=0}^{\\lfloor k/2\\rfloor}\\frac{(-1)^r(2x)^{k-2r}}{r!(k-2r)!}.$$",
+      "id": "hermite_normalization",
+      "lean_fragment": "∑ r ∈ Finset.range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over all exponents $0\\le j\\le k$, including zero coefficients.",
+      "id": "full_row_absolute_maximum",
+      "lean_fragment": "j ≤ k ∧ ∀ i : ℕ, i ≤ k →\n    |(SheppardA381737.hermite k).coeff i| ≤ |(SheppardA381737.hermite k).coeff j|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly two distinct exponents must attain the largest value.",
+      "id": "exactly_two",
+      "lean_fragment": "∃ u v : ℕ, u < v ∧ ∀ j : ℕ, SheppardA381737.isAbsMax k j ↔ j = u ∨ j = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=2n(n+2)+(n+1)(-1)^{n+1}.$$",
+      "id": "closed_form",
+      "lean_fragment": "2 * (n : ℤ) * ((n : ℤ) + 2) + ((n : ℤ) + 1) * (-1 : ℤ) ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the displayed values are positive and strictly increasing",
+      "id": "positive_increasing_enumeration",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → 0 < SheppardA381737.a n) ∧\n  (∀ n m : ℕ, 1 ≤ n → n < m → SheppardA381737.a n < SheppardA381737.a m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has exactly two maximizing exponents if and only if it equals the displayed value for a unique",
+      "id": "exhaustion_and_unique_index",
+      "lean_fragment": "∀ k : ℕ, SheppardA381737.hasExactlyTwo k ↔\n    ∃! n : ℕ, 1 ≤ n ∧ (k : ℤ) = SheppardA381737.a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f20391229a75c5f2717b8efb9098be6aea4dc8c6",
+  "reading": {
+    "en": {
+      "contribution": "The exact formula enumerates the qualifying orders in increasing order from index one and identifies the unique index of each qualifying order.",
+      "credit": "Mike Sheppard proposed the formula in OEIS A381737 on March 5, 2025. Jinyuan Wang reported finite agreement below 20000 on March 9, 2025. Haobo Ma and Wenlin Zhang gave a full written proof in Theorem 3 and equation (11) of their version 3 note, https://zenodo.org/records/23957586/files/note-v3.pdf#page=4. TrureTuring formalized the full conjecture in HermiteAbsoluteTieOrders.result.",
+      "motivation": "A row can have opposite-signed coefficients with the same maximal magnitude, as at order eight. The sequence records every order at which exactly two exponents maximize the magnitude.",
+      "statement": "Let $a(n)$ be the $n$th order in the increasing list of all orders whose Hermite coefficient row has exactly two entries of maximal absolute value, starting at $n=1$. Mike Sheppard conjectured that for every $n\\ge 1$,\n$$a(n)=2n(n+2)+(n+1)(-1)^{n+1}.$$\nIn full, the displayed values are positive and strictly increasing on $n\\ge1$, and every order $k\\ge0$ has exactly two maximizing exponents if and only if it equals the displayed value for a unique $n\\ge1$.",
+      "title": "Sheppard’s Hermite absolute-coefficient tie enumeration (OEIS A381737, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "闭式从下标一开始递增枚举所有合格阶数，并确定每个合格阶数的唯一下标。",
+      "credit": "Mike Sheppard 于 2025 年 3 月 5 日在 OEIS A381737 提出闭式。Jinyuan Wang 于 2025 年 3 月 9 日报告小于 20000 的项与猜想一致。Haobo Ma 和 Wenlin Zhang 在第 3 版笔记的定理 3 和式 (11) 给出完整书面证明。TrureTuring 的 HermiteAbsoluteTieOrders.result 形式化证明了完整猜想。",
+      "motivation": "不同指数的系数可以异号且同为绝对值最大，八阶 Hermite 多项式就是一例。该数列记录恰有两个指数达到绝对最大值的所有阶数。",
+      "statement": "将 Hermite 系数行中最大绝对值恰好出现两次的全部阶数按递增顺序排列，记第 $n$ 项为 $a(n)$，从 $n=1$ 开始编号。Mike Sheppard 猜想，对每个 $n\\ge1$，\n$$a(n)=2n(n+2)+(n+1)(-1)^{n+1}.$$\n公式值在 $n\\ge1$ 时为正且严格递增。对每个阶数 $k\\ge0$，恰有两个指数达到系数绝对值的最大值，当且仅当 $k$ 等于唯一一个 $n\\ge1$ 所对应的公式值。",
+      "title": "Sheppard 的 Hermite 系数绝对值并列最大阶数枚举猜想（OEIS A381737 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-215058-54E4-SheppardA381737HermiteAbsoluteTieOrders",
+  "review_scope": {
+    "boundary_cases": "Order zero has the single coefficient 1. Degrees above the order fail isAbsMax. Odd and even positive indices are both included. The formula begins at a(1) = 8.",
+    "correspondence": {
+      "conclusion": "The formula gives positive, strictly increasing orders. A natural order qualifies exactly when it is the formula value at a unique positive index.",
+      "correspondence": "The NAME and EXAMPLE determine the absolute tie predicate. The one-based increasing enumeration of all qualifying orders gives positivity, strict increase and the exact correspondence with the closed form in FORMULA Conjecture 1.",
+      "definitions": "The rational polynomial uses the physicists' finite Hermite expansion. The full coefficient row includes every degree from zero through the order, including zero coefficients. A qualifying row has precisely two distinct absolute maximizers.",
+      "hypotheses": "The order is any natural number and the sequence index ranges over the positive natural numbers. The first component of OFFSET 1,1 supplies the starting index.",
+      "reviewer": "site-review-ECrAZBI_WmwgPGl8F-ETnHQJbpRkMpKi9y1CBHgoUMo",
+      "scope": "The target covers the entire closed-form enumeration in Conjecture 1. Conjectures 2 and 3 concern the recurrence for this enumeration and its ordinary generating function, respectively.",
+      "source_statement": "Mike Sheppard, OEIS A381737 revision 28, NAME, OFFSET, EXAMPLE and FORMULA Conjecture 1, https://oeis.org/A381737/internal?rev=28. Revision 2 records his submission on March 5, 2025, https://oeis.org/history?seq=A381737&start=20."
+    },
+    "dependencies": "The frozen target uses Mathlib factorial, polynomial coefficient and rational-order definitions. The fixed TrureTuring theorem https://github.com/the-omega-institute/trureturing/blob/dd00a190971a4162f6412ee7601c5951db55ab4e/D5/S3/Analytic/Polynomial/HermiteAbsoluteTieOrders.lean#L234 has a definitionally equal proposition.",
+    "domains": "Natural orders, indices and exponents, rational polynomial coefficients, and integer values of the closed form.",
+    "nonvacuity": "The leading coefficient is 2^k, which is positive in every row. The source's H_8 has two maximizers, at exponents 2 and 4, and H_6 has a unique absolute maximizer.",
+    "preparer": "site-publication-f20391229a75c5f2717b8efb9098be6aea4dc8c6",
+    "reviewer": "site-review-ECrAZBI_WmwgPGl8F-ETnHQJbpRkMpKi9y1CBHgoUMo",
+    "source_sha256": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842",
+    "target_digest": "56a46e882dfb6f52e3b6b68bb49275e0d3126120d2a7b302db500dff62673240"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mike Sheppard"
+    ],
+    "locator": "OEIS A381737, revision 28 (16 March 2025), FORMULA Conjecture 1, with NAME, OFFSET 1,1 and the H_8 and H_6 examples.",
+    "path": "README.md",
+    "prior_credit": "Mike Sheppard submitted the closed form on 5 March 2025 (revision 2). Jinyuan Wang reported agreement for terms below 20000 on 9 March 2025. Haobo Ma and Wenlin Zhang later proved the full classification in Theorem 3, equation (11), of their version 3 note. TrureTuring formalizes the full one-based enumeration in HermiteAbsoluteTieOrders.result.",
+    "revision": "f20391229a75c5f2717b8efb9098be6aea4dc8c6",
+    "sha256": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842"
+  },
+  "source_digest": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842",
+  "sources": {
+    "README.md": {
+      "sha256": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Algebra.Order.Field.Rat\n\nopen scoped BigOperators\n\n/-- The physicists' Hermite polynomial over the rationals. -/\nnoncomputable def SheppardA381737.hermite (k : ℕ) : Polynomial ℚ :=\n  ∑ r ∈ Finset.range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))\n\n/-- The coefficient at exponent j maximizes the absolute value over the full row. -/\ndef SheppardA381737.isAbsMax (k j : ℕ) : Prop :=\n  j ≤ k ∧ ∀ i : ℕ, i ≤ k →\n    |(SheppardA381737.hermite k).coeff i| ≤ |(SheppardA381737.hermite k).coeff j|\n\ndef SheppardA381737.hasExactlyTwo (k : ℕ) : Prop :=\n  ∃ u v : ℕ, u < v ∧ ∀ j : ℕ, SheppardA381737.isAbsMax k j ↔ j = u ∨ j = v\n\n/-- The closed form evaluated with integer coefficients and a natural exponent. -/\ndef SheppardA381737.a (n : ℕ) : ℤ :=\n  2 * (n : ℤ) * ((n : ℤ) + 2) + ((n : ℤ) + 1) * (-1 : ℤ) ^ (n + 1)\n\n/-- OEIS A381737 Conjecture 1, with its positive one-based enumeration. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → 0 < SheppardA381737.a n) ∧\n  (∀ n m : ℕ, 1 ≤ n → n < m → SheppardA381737.a n < SheppardA381737.a m) ∧\n  ∀ k : ℕ, SheppardA381737.hasExactlyTwo k ↔\n    ∃! n : ℕ, 1 ≤ n ∧ (k : ℤ) = SheppardA381737.a n\n",
+    "state": "preparing",
+    "target_digest": "56a46e882dfb6f52e3b6b68bb49275e0d3126120d2a7b302db500dff62673240"
+  },
+  "target_id": "proposition"
+}

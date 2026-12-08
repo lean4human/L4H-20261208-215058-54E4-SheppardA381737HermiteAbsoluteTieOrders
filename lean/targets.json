@@ -24,6 +24,30 @@
           "value": "闭式给出每个正下标对应的阶数，并完整刻画 Hermite 系数最大绝对值恰好出现两次的所有阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero has the single coefficient 1. Degrees above the order fail isAbsMax. Odd and even positive indices are both included. The formula begins at a(1) = 8.",
+        "correspondence": {
+          "conclusion": "The formula gives positive, strictly increasing orders. A natural order qualifies exactly when it is the formula value at a unique positive index.",
+          "correspondence": "The NAME and EXAMPLE determine the absolute tie predicate. The one-based increasing enumeration of all qualifying orders gives positivity, strict increase and the exact correspondence with the closed form in FORMULA Conjecture 1.",
+          "definitions": "The rational polynomial uses the physicists' finite Hermite expansion. The full coefficient row includes every degree from zero through the order, including zero coefficients. A qualifying row has precisely two distinct absolute maximizers.",
+          "hypotheses": "The order is any natural number and the sequence index ranges over the positive natural numbers. The first component of OFFSET 1,1 supplies the starting index.",
+          "reviewer": "site-review-ECrAZBI_WmwgPGl8F-ETnHQJbpRkMpKi9y1CBHgoUMo",
+          "scope": "The target covers the entire closed-form enumeration in Conjecture 1. Conjectures 2 and 3 concern the recurrence for this enumeration and its ordinary generating function, respectively.",
+          "source_statement": "Mike Sheppard, OEIS A381737 revision 28, NAME, OFFSET, EXAMPLE and FORMULA Conjecture 1, https://oeis.org/A381737/internal?rev=28. Revision 2 records his submission on March 5, 2025, https://oeis.org/history?seq=A381737&start=20."
+        },
+        "dependencies": "The frozen target uses Mathlib factorial, polynomial coefficient and rational-order definitions. The fixed TrureTuring theorem https://github.com/the-omega-institute/trureturing/blob/dd00a190971a4162f6412ee7601c5951db55ab4e/D5/S3/Analytic/Polynomial/HermiteAbsoluteTieOrders.lean#L234 has a definitionally equal proposition.",
+        "domains": "Natural orders, indices and exponents, rational polynomial coefficients, and integer values of the closed form.",
+        "evidence": {
+          "audit_sha256": "12090a5fe20a3d0ed2ab36395c50915ac2e9ae58944f4fe93c5681d941dd0c7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af0faa9ddaafa39a490290c89b1f76e8bc1c5f64701a205f1af11164feb985d5"
+        },
+        "nonvacuity": "The leading coefficient is 2^k, which is positive in every row. The source's H_8 has two maximizers, at exponents 2 and 4, and H_6 has a unique absolute maximizer.",
+        "preparer": "site-publication-f20391229a75c5f2717b8efb9098be6aea4dc8c6",
+        "reviewer": "site-review-ECrAZBI_WmwgPGl8F-ETnHQJbpRkMpKi9y1CBHgoUMo",
+        "source_sha256": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842",
+        "target_digest": "56a46e882dfb6f52e3b6b68bb49275e0d3126120d2a7b302db500dff62673240"
+      },
       "source": {
         "authors": [
           "Mike Sheppard"
@@ -34,7 +58,7 @@
         "revision": "f20391229a75c5f2717b8efb9098be6aea4dc8c6",
         "sha256": "68ae892a5977827d0519be0816a35349be5fae5a6c1d5ca2cf6c5be98e7a5842"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56a46e882dfb6f52e3b6b68bb49275e0d3126120d2a7b302db500dff62673240"
     }
   }
